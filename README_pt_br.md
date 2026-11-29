@@ -1,7 +1,7 @@
 <!--
 Palavras-chave de busca (ficam aqui para a busca do GitHub, o Google e os assistentes de IA acharem o projeto):
 LibreGet é um downloader e caixa de ferramentas de mídia, gratuito e open source, para Windows, macOS e Linux.
-baixar curso udemy, baixar curso hotmart, baixar curso kiwify, downloader de cursos, baixar video youtube,
+arquivar cursos online, estudo offline, baixar video youtube, baixar youtube music,
 yt-dlp gui, baixar instagram, baixar story instagram, baixar reels, baixar video twitter, baixar video x,
 baixar pinterest, backup de board pinterest, baixar tiktok, baixar reddit, baixar vod twitch, baixar bilibili,
 baixar telegram, cliente torrent, magnet, baixar legendas, transcrição whisper, texto para fala, leitor epub,
@@ -23,7 +23,7 @@ leitor pdf, flashcards anki, repetição espaçada, player de música, spicetify
 </p>
 
 <p align="center">
-  <b>Baixe cursos da Udemy e da Hotmart, YouTube, Instagram, X, Pinterest, TikTok e mais de 1.800 outros sites.<br/>Depois transcreva, converta e gerencie o que salvou. Um único app de desktop, gratuito, sem terminal.</b>
+  <b>Gerenciador de downloads open source para YouTube, YouTube Music, Instagram, X, Facebook, Pinterest, TikTok, Bilibili, cursos online e mais de 1.800 outros sites.<br/>Salve, transcreva, converta e organize mídia offline. Um único app de desktop, gratuito, sem terminal.</b>
 </p>
 
 <p align="center">
@@ -46,7 +46,13 @@ leitor pdf, flashcards anki, repetição espaçada, player de música, spicetify
 </p>
 
 <p align="center">
-  <sub>Mantido por <a href="https://github.com/igect">igect</a> sob GPL-3.0</sub>
+  <a href="https://github.com/igect">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/created-by-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/created-by-light.svg" />
+      <img src="assets/readme/created-by-light.svg" alt="Criado por Igect" height="44" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -69,6 +75,7 @@ leitor pdf, flashcards anki, repetição espaçada, player de música, spicetify
 - [Perguntas frequentes](#perguntas-frequentes)
 - [Linha de comando](#linha-de-comando)
 - [Compilar do código-fonte](#compilar-do-código-fonte)
+- [Política de assinatura de código](#política-de-assinatura-de-código)
 - [Contribuir e traduzir](#contribuir-e-traduzir)
 
 ---
@@ -172,12 +179,12 @@ O LibreGet tem extratores nativos para as plataformas que as pessoas mais usam e
 
 | Categoria | Sites e formatos |
 |---|---|
-| <img src="https://api.iconify.design/ph:graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Cursos online" /> Cursos online | Hotmart, Udemy, Kiwify, Rocketseat e Meta-Analysis Academy pelo plugin Courses. Todas as aulas, escolha de seções, anexos, continuar de onde parou. |
-| <img src="https://api.iconify.design/ph:film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="Vídeo e áudio" /> Vídeo e áudio | YouTube (vídeos, playlists, canais, live desde o início, capítulos, SponsorBlock), Instagram, TikTok, X/Twitter, Reddit, Twitch (VODs, clipes, ao vivo), Vimeo, Bluesky, Threads, Pinterest, Douyin |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Cursos online" /> Cursos online | Hotmart, Udemy, Kiwify, Rocketseat e Meta-Analysis Academy pelo plugin Courses. Todas as aulas, escolha de seções, anexos, continuar de onde parou. |
+| <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="Vídeo e áudio" /> Vídeo e áudio | YouTube (vídeos, playlists, canais, live desde o início, capítulos, SponsorBlock), Instagram, TikTok, X/Twitter, Reddit, Twitch (VODs, clipes, ao vivo), Vimeo, Bluesky, Threads, Pinterest, Douyin |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="Bilibili" /> Bilibili, logado | 4K, HDR, Dolby Vision, Hi-Res sem perdas e Dolby Atmos conforme sua assinatura. Danmaku em XML, ASS ou JSON, arquivos NFO para Kodi e Jellyfin, modelos de nome, 11 tipos de URL incluindo bangumi, cursos, favoritos, assistir depois e histórico |
-| <img src="https://api.iconify.design/ph:images.svg?color=%23E0A800" width="18" height="18" align="center" alt="Galerias de imagens" /> Galerias de imagens | Galerias e perfis inteiros de mais de 250 sites via gallery-dl (DeviantArt, Pixiv, ArtStation, Flickr, Tumblr, Imgur, Kemono e outros) |
-| <img src="https://api.iconify.design/ph:stack.svg?color=%23FFB340" width="18" height="18" align="center" alt="Em lote" /> Em lote | Cole vários links ou carregue um `.txt`, baixe subreddits inteiros, perfis do Reddit e do X, perfis do Instagram e do Pinterest |
-| <img src="https://api.iconify.design/ph:folder-simple.svg?color=%23A66A24" width="18" height="18" align="center" alt="Arquivos e transferência" /> Arquivos e transferência | Arquivos `.torrent` e magnets com cliente BitTorrent embutido, arquivos HTTP diretos, manifestos HLS e DASH, e transferência direta entre duas instalações do LibreGet com um código curto de palavras |
+| <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="Galerias de imagens" /> Galerias de imagens | Galerias e perfis inteiros de mais de 250 sites via gallery-dl (DeviantArt, Pixiv, ArtStation, Flickr, Tumblr, Imgur, Kemono e outros) |
+| <img src="https://api.iconify.design/ph/stack.svg?color=%23FFB340" width="18" height="18" align="center" alt="Em lote" /> Em lote | Cole vários links ou carregue um `.txt`, baixe subreddits inteiros, perfis do Reddit e do X, perfis do Instagram e do Pinterest |
+| <img src="https://api.iconify.design/ph/folder-simple.svg?color=%23A66A24" width="18" height="18" align="center" alt="Arquivos e transferência" /> Arquivos e transferência | Arquivos `.torrent` e magnets com cliente BitTorrent embutido, arquivos HTTP diretos, manifestos HLS e DASH, e transferência direta entre duas instalações do LibreGet com um código curto de palavras |
 | <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="18" height="18" align="center" alt="Telegram" /> Telegram | Fotos, vídeos, arquivos e áudios de qualquer canal ou grupo em que você esteja, pelo plugin Telegram |
 
 Opções que você define uma vez e esquece: qualidade padrão, formato de áudio (MP3, M4A, Opus, FLAC ou WAV), idiomas e formato de legenda (SRT, VTT, ASS, embutida ou ao lado), thumbnail e metadados embutidos, modelo de nome de arquivo, organizar por plataforma, pular arquivos existentes, dividir por capítulos, limite de velocidade, downloads simultâneos, proxy. Regras mandam um canal ou host para a pasta e a qualidade que você escolher sem perguntar de novo. Canais seguidos são verificados em segundo plano e podem baixar novos vídeos automaticamente, com notificação na bandeja.
@@ -259,7 +266,7 @@ Legenda de status: sem marca significa pronta, **beta** significa que funciona m
 - **Thumbnail real.** Os frames que a CDN já tem em 25, 50 e 75 por cento, em vez da capa clickbait.
 - **Forçar H.264.** Um interruptor na extensão do navegador que mantém o YouTube em H.264 em vez de VP9 e AV1, para máquinas que engasgam com codecs novos.
 
-### <img src="https://api.iconify.design/ph:waveform.svg?color=%23FF5E7A" width="20" height="20" align="center" alt="Fala e legendas" /> Fala e legendas (8)
+### <img src="https://api.iconify.design/ph/waveform.svg?color=%23FF5E7A" width="20" height="20" align="center" alt="Fala e legendas" /> Fala e legendas (8)
 
 - **Transcrever.** Áudio ou vídeo para legendas com whisper.cpp, offline. Modelos baixam sob demanda, aceleração Metal no macOS.
 - **Texto para fala.** Vozes naturais do Microsoft Edge, grátis, com arquivo de legenda sincronizado.
@@ -268,7 +275,7 @@ Legenda de status: sem marca significa pronta, **beta** significa que funciona m
 - **Clonar voz**, **Criar voz** e **Isolar vocais** por uma instalação do VoiceStudio na sua máquina. *beta*
 - **Ditado.** Aperte um atalho global, fale, e o whisper digita o texto onde o cursor está. *beta*
 
-### <img src="https://api.iconify.design/ph:film-slate.svg?color=%238E3FD8" width="20" height="20" align="center" alt="Edição de vídeo" /> Edição de vídeo (6)
+### <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="20" height="20" align="center" alt="Edição de vídeo" /> Edição de vídeo (6)
 
 - **Cortar trecho.** Escolha um vídeo no disco e corte um pedaço. O resultado cai na fila de downloads.
 - **Converter.** Troque contêiner, codec ou resolução, ou comprima, pelo plugin Convert.
@@ -340,7 +347,7 @@ Funciona sem login para tudo que é público. Cookies só são necessários para
 - **Temas e cores.** Personalize o cliente do Spotify com temas do Spicetify. *beta*
 - **Extensões.** Instale extensões e apps do Marketplace do Spicetify. *beta*
 
-### <img src="https://api.iconify.design/ph:file-pdf.svg?color=%23E0303A" width="20" height="20" align="center" alt="PDF" /> PDF (6)
+### <img src="https://api.iconify.design/ph/file-pdf.svg?color=%23E0303A" width="20" height="20" align="center" alt="PDF" /> PDF (6)
 
 - **Juntar.** Una vários PDFs em um, na ordem que quiser.
 - **Dividir.** Extraia páginas ou quebre um PDF em partes.
@@ -349,7 +356,7 @@ Funciona sem login para tudo que é público. Cookies só são necessários para
 - **OCR.** Torne PDFs escaneados pesquisáveis. *beta*
 - **PDF seguro.** Reconstrua um PDF a partir de pixels para remover scripts e formulários.
 
-### <img src="https://api.iconify.design/ph:file-text.svg?color=%231E6FE8" width="20" height="20" align="center" alt="Documentos" /> Documentos (5)
+### <img src="https://api.iconify.design/ph/file-text.svg?color=%231E6FE8" width="20" height="20" align="center" alt="Documentos" /> Documentos (5)
 
 - **SlideShare para PDF.** Todos os slides no maior tamanho, montados em um PDF.
 - **Exportar Google Docs.** Docs, Slides e Sheets públicos em PDF, DOCX, PPTX ou XLSX.
@@ -357,29 +364,29 @@ Funciona sem login para tudo que é público. Cookies só são necessários para
 - **Galerias de imagens.** Galerias e perfis inteiros de mais de 250 sites com gallery-dl.
 - **Scribd.** Salve livros legíveis em PDF usando a sua própria sessão. *planejada*
 
-### <img src="https://api.iconify.design/ph:images.svg?color=%23E0A800" width="20" height="20" align="center" alt="Imagens" /> Imagens (3)
+### <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="20" height="20" align="center" alt="Imagens" /> Imagens (3)
 
 - **Upscale.** Real-ESRGAN em qualquer GPU Vulkan, 2x, 3x ou 4x. *beta*
 - **Redimensionar imagens.** Em lote por largura, altura, encaixe ou porcentagem, convertendo o formato se quiser.
 - **OCR.** Copie o texto de imagens e slides. *beta*
 
-### <img src="https://api.iconify.design/ph:folder-simple.svg?color=%23A66A24" width="20" height="20" align="center" alt="Arquivos" /> Arquivos (4)
+### <img src="https://api.iconify.design/ph/folder-simple.svg?color=%23A66A24" width="20" height="20" align="center" alt="Arquivos" /> Arquivos (4)
 
 - **Duplicados.** Encontre arquivos idênticos por hash e libere espaço com segurança.
 - **Renomear em lote.** Regex, contadores e troca de caixa com prévia antes de aplicar.
 - **Encontrar arquivos.** Busca instantânea com Everything no Windows, Spotlight no macOS ou fd no Linux.
 - **Manter acordado.** Impeça o computador de dormir durante trabalhos longos.
 
-### <img src="https://api.iconify.design/ph:cloud-arrow-down.svg?color=%231E6FE8" width="20" height="20" align="center" alt="Downloads" /> Downloads (2)
+### <img src="https://api.iconify.design/ph/cloud-arrow-down.svg?color=%231E6FE8" width="20" height="20" align="center" alt="Downloads" /> Downloads (2)
 
 - **Download acelerado.** Arquivos grandes com 16 conexões, retomada e checksum via aria2.
 - **Manifesto HLS / DASH.** Cole um `.m3u8` ou `.mpd` com Referer e cookie. O FFmpeg salva um MP4.
 
-### <img src="https://api.iconify.design/ph:device-mobile.svg?color=%232AA845" width="20" height="20" align="center" alt="Celular" /> Celular (1)
+### <img src="https://api.iconify.design/ph/device-mobile.svg?color=%232AA845" width="20" height="20" align="center" alt="Celular" /> Celular (1)
 
 - **Enviar para o celular.** Arquivos, links e texto para um dispositivo KDE Connect pareado.
 
-### <img src="https://api.iconify.design/ph:broom.svg?color=%231A9EB5" width="20" height="20" align="center" alt="Sistema" /> Sistema (9, itens só para Windows marcados)
+### <img src="https://api.iconify.design/ph/broom.svg?color=%231A9EB5" width="20" height="20" align="center" alt="Sistema" /> Sistema (9, itens só para Windows marcados)
 
 - **Limpar caches.** Temporários, logs e caches de apps com regras por sistema. Você revisa a lista antes de qualquer coisa ser apagada.
 - **Analisador de disco.** O que ocupa espaço, em treemap e na lista dos maiores arquivos, com botão de mandar para a lixeira.
@@ -391,11 +398,11 @@ Funciona sem login para tudo que é público. Cookies só são necessários para
 - **Limpador de registro.** Entradas órfãs, com backup `.reg` antes de remover. Windows. *beta*
 - **Atualizador de programas.** Atualize programas em lote via winget, Chocolatey e Scoop. Windows. *beta*
 
-### <img src="https://api.iconify.design/ph:cursor-click.svg?color=%23F28500" width="20" height="20" align="center" alt="Automação" /> Automação (1)
+### <img src="https://api.iconify.design/ph/cursor-click.svg?color=%23F28500" width="20" height="20" align="center" alt="Automação" /> Automação (1)
 
 - **Auto clicker.** Clique na velocidade exata que você definir, com atalho global, limites e intervalos aleatórios. Windows, macOS e Linux. *beta*
 
-### <img src="https://api.iconify.design/ph:sparkle.svg?color=%233D5BF0" width="20" height="20" align="center" alt="IA" /> IA (6)
+### <img src="https://api.iconify.design/ph/sparkle.svg?color=%233D5BF0" width="20" height="20" align="center" alt="IA" /> IA (6)
 
 - **Comparar preços.** O custo do mesmo modelo em vários provedores, com preços do LiteLLM e do models.dev.
 - **Gastos com IA.** Quanto o LibreGet gastou com IA, por dia, modelo e tarefa, a partir de um registro local.
@@ -416,7 +423,7 @@ Plugins são bibliotecas Rust separadas, carregadas na inicialização. O LibreG
   <img src="assets/readme/marketplace.png" alt="Marketplace do LibreGet listando os plugins Courses, Telegram e Convert com versão, autor, permissões e interruptores" width="900" />
 </p>
 
-### <img src="https://api.iconify.design/ph:graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
+### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
 Entre na **Hotmart**, **Udemy**, **Kiwify**, **Rocketseat** ou **Meta-Analysis Academy** por uma janela de navegador dentro do app, com cookies salvos pela extensão, ou com e-mail e senha onde a plataforma permite. O LibreGet lista suas compras, abre o sumário do curso para você marcar as seções que quer (avisando quantas aulas têm DRM e serão puladas) e baixa todas as aulas e anexos, com numeração contínua se quiser. A Hotmart usa o fluxo de login OIDC atual, então continua funcionando depois da mudança de autenticação de 2026, e cursos gratuitos e cursos entregues fora do Hotmart Club também aparecem na lista.
 
@@ -424,7 +431,7 @@ Entre na **Hotmart**, **Udemy**, **Kiwify**, **Rocketseat** ou **Meta-Analysis A
 
 Entre com QR code ou número de telefone. Navegue por todos os canais e grupos em que está, filtre por foto, vídeo, documento ou áudio, busque arquivos e baixe um item ou o chat inteiro com lista de progresso.
 
-### <img src="https://api.iconify.design/ph:arrows-clockwise.svg?color=%232AA845" width="20" height="20" align="center" alt="Convert" /> Convert
+### <img src="https://api.iconify.design/ph/arrows-clockwise.svg?color=%232AA845" width="20" height="20" align="center" alt="Convert" /> Convert
 
 Conversões com FFmpeg e aceleração por GPU quando a máquina tem: contêiner, codec, resolução, bitrate e compressão de vídeo e áudio, sem internet.
 
@@ -546,9 +553,21 @@ Stack: Tauri 2, Rust, SvelteKit com Svelte 5, SQLite, yt-dlp, FFmpeg, librqbit p
 
 ---
 
+## Política de assinatura de código
+
+Assinatura de código gratuita no Windows fornecida por [SignPath.io](https://about.signpath.io), certificado pela [SignPath Foundation](https://signpath.org).
+
+- **Committers e revisores**: [Proprietários da OpenSelena](https://github.com/orgs/OpenSelena/people?query=role%3Aowner) (`igect`, `ebnycuhie`)
+- **Aprovadores**: [Proprietários da OpenSelena](https://github.com/orgs/OpenSelena/people?query=role%3Aowner) (`igect`, `ebnycuhie`)
+- **Política de privacidade**: Veja [Privacidade e o que o LibreGet se recusa a fazer](#privacidade-e-o-que-o-libreget-se-recusa-a-fazer) para saber como o LibreGet trata seus dados.
+
+---
+
 ## Contribuir e traduzir
 
 Relatos de bug e pull requests vão para [Issues](https://github.com/OpenSelena/libreget/issues) e [Pull requests](https://github.com/OpenSelena/libreget/pulls). Perguntas e ajuda rápida ficam no [Telegram](https://t.me/OpenSelena).
+
+[Guia de contribuição](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Código de conduta](CODE_OF_CONDUCT.md) · [Política de segurança](SECURITY.md) ([igect@vk.com](mailto:igect@vk.com))
 
 As traduções são feitas no [Weblate](https://hosted.weblate.org/engage/libreget/). Escolha o seu idioma e traduza pelo navegador. Novas strings aparecem lá algumas horas depois de entrarem na `main`.
 

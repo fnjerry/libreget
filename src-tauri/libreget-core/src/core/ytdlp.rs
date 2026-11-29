@@ -462,7 +462,7 @@ pub(crate) fn prepare_override_args(
         args.push("-o".to_string());
         args.push(
             output_dir
-                .join("%(title).200s [%(id)s].%(ext)s")
+                .join("%(title).200s.%(ext)s")
                 .to_string_lossy()
                 .to_string(),
         );
@@ -3095,6 +3095,97 @@ pub async fn write_netscape_cookie_file(
     Ok(())
 }
 
+pub(crate) fn build_format_selector(
+    format_id: Option<&str>,
+    quality_height: Option<u32>,
+    mode: &str,
+    ffmpeg_available: bool,
+) -> String {
+    if let Some(fid) = format_id {
+        match mode {
+            "audio" => format!("{fid}/ba/b"),
+            "mute" => {
+                if let Some(h) = quality_height.filter(|h| *h > 0) {
+                    format!("{fid}/bv*[height<={h}]/bv*/b")
+                } else {
+                    format!("{fid}/bv*/b")
+                }
+            }
+            _ => {
+                if ffmpeg_available {
+                    if let Some(h) = quality_height.filter(|h| *h > 0) {
+                        let fallback = format!(
+                            "bv*[height<={h}]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]/b"
+                        );
+                        format!("{fid}+ba[ext=m4a]/{fid}+ba/{fid}/{fallback}")
+                    } else {
+                        format!("{fid}+ba[ext=m4a]/{fid}+ba/{fid}")
+                    }
+                } else if let Some(h) = quality_height.filter(|h| *h > 0) {
+                    format!("{fid}/b[height<={h}]/b")
+                } else {
+                    format!("{fid}/b")
+                }
+            }
+        }
+    } else {
+        match mode {
+            "audio" => "ba/b".to_string(),
+            "mute" => match quality_height {
+                Some(h) if h > 0 => format!("bv*[height<={h}]/bv*/b"),
+                _ => "bv*/b".to_string(),
+            },
+            _ => {
+                if ffmpeg_available {
+                    match quality_height {
+                        Some(h) if h > 0 => format!(
+                            "bv*[height<={h}]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]/b"
+                        ),
+                        _ => "bv*+ba[ext=m4a]/bv*+ba/b".to_string(),
+                    }
+                } else {
+                    tracing::warn!("[yt-dlp] ffmpeg not available, using combined-stream fallback (best with audio)");
+                    match quality_height {
+                        Some(h) if h > 0 => format!("b[height<={h}]/b"),
+                        _ => "b".to_string(),
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn build_download_format_args(
+    url: &str,
+    format_id: Option<&str>,
+    quality_height: Option<u32>,
+    mode: &str,
+    ffmpeg_available: bool,
+) -> Vec<String> {
+    // Xiaohongshu labels vertical video by its short edge. Filtering only
+    // height would exclude 2160×3840 when the user selects 2160p.
+    let short_edge = quality_height.filter(|height| {
+        *height > 0
+            && mode != "audio"
+            && format_id.is_none()
+            && matches!(
+                crate::platforms::Platform::from_url(url),
+                Some(crate::platforms::Platform::Other(platform)) if platform == "xiaohongshu"
+            )
+    });
+    let selector = build_format_selector(
+        format_id,
+        quality_height.filter(|_| short_edge.is_none()),
+        mode,
+        ffmpeg_available,
+    );
+    let mut args = vec!["-f".to_string(), selector];
+    if let Some(short_edge) = short_edge {
+        args.extend(["-S".to_string(), format!("res:{short_edge}")]);
+    }
+    args
+}
+
 #[allow(clippy::too_many_arguments)]
 pub async fn download_video(
     ytdlp: &Path,
@@ -3150,53 +3241,6 @@ pub async fn download_video(
     let ffmpeg_available = ffmpeg_res.is_ok() || crate::core::ffmpeg::is_ffmpeg_available().await;
     let ffmpeg_location = find_ffmpeg_location_cached().await;
 
-    let format_selector = if let Some(fid) = format_id {
-        if let Some(h) = quality_height.filter(|h| *h > 0) {
-            let fallback = match mode {
-                "audio" => "ba/b".to_string(),
-                "mute" => format!("bv*[height<={}]/bv*/b", h),
-                _ => {
-                    if ffmpeg_available {
-                        format!(
-                            "bv*[height<={}]+ba[ext=m4a]/bv*[height<={}]+ba/b[height<={}]/b",
-                            h, h, h
-                        )
-                    } else {
-                        format!("b[height<={}]/bv*[height<={}]/b", h, h)
-                    }
-                }
-            };
-            format!("{}/{}", fid, fallback)
-        } else {
-            fid.to_string()
-        }
-    } else {
-        match mode {
-            "audio" => "ba/b".to_string(),
-            "mute" => match quality_height {
-                Some(h) if h > 0 => format!("bv*[height<={}]/bv*/b", h),
-                _ => "bv*/b".to_string(),
-            },
-            _ => {
-                if ffmpeg_available {
-                    match quality_height {
-                        Some(h) if h > 0 => format!(
-                            "bv*[height<={}]+ba[ext=m4a]/bv*[height<={}]+ba/b[height<={}]/b",
-                            h, h, h
-                        ),
-                        _ => "bv*+ba[ext=m4a]/bv*+ba/b".to_string(),
-                    }
-                } else {
-                    tracing::warn!("[yt-dlp] ffmpeg not available, using fallback format selector");
-                    match quality_height {
-                        Some(h) if h > 0 => format!("b[height<={}]/bv*[height<={}]/b", h, h),
-                        _ => "b/bv*".to_string(),
-                    }
-                }
-            }
-        }
-    };
-
     let dir_len = output_dir.to_string_lossy().len();
     let max_name = if cfg!(target_os = "windows") {
         250_usize.saturating_sub(dir_len).min(200)
@@ -3205,7 +3249,7 @@ pub async fn download_video(
     };
     let template = filename_template
         .map(|t| t.to_string())
-        .unwrap_or_else(|| format!("%(title).{}s [%(id)s].%(ext)s", max_name));
+        .unwrap_or_else(|| format!("%(title).{}s.%(ext)s", max_name));
     let output_template = output_dir.join(&template).to_string_lossy().to_string();
 
     std::fs::create_dir_all(output_dir)?;
@@ -3309,9 +3353,9 @@ pub async fn download_video(
         log_hook::emit_log(dl_id, &line);
     }
 
-    let mut base_args = vec![
-        "-f".to_string(),
-        format_selector,
+    let mut base_args =
+        build_download_format_args(url, format_id, quality_height, mode, ffmpeg_available);
+    base_args.extend([
         // Um `yt-dlp.conf` do usuário não pode mudar o comportamento do app por
         // baixo dos panos; quem quer flags extras tem `extra_ytdlp_flags`.
         "--ignore-config".to_string(),
@@ -3327,7 +3371,7 @@ pub async fn download_video(
         "after_move:LIBREGET_FILEPATH:%(filepath)s".to_string(),
         "--no-quiet".to_string(),
         "--progress".to_string(),
-    ];
+    ]);
     base_args.extend(js_runtime_args());
 
     if mode == "audio" {
@@ -4226,6 +4270,9 @@ fn spawn_stdout_reader(
             }
             if let Some(dest) = parse_destination_line(&line) {
                 let dest_path = PathBuf::from(&dest);
+                if let Some(id) = crate::core::log_hook::current_download_id() {
+                    crate::core::leftovers::note_task_destination(id, &dest_path);
+                }
                 let ext = dest_path
                     .extension()
                     .and_then(|e| e.to_str())
@@ -5292,9 +5339,67 @@ mod tests {
     }
 
     use super::{
-        parse_fragment_progress, parse_planned_formats, parse_stream_info, postprocess_phase,
-        prepare_override_args, tuner_host_key, YoutubeExtractorArgs, PROGRESS_TEMPLATE,
+        build_download_format_args, build_format_selector, parse_fragment_progress,
+        parse_planned_formats, parse_stream_info, postprocess_phase, prepare_override_args,
+        tuner_host_key, YoutubeExtractorArgs, PROGRESS_TEMPLATE,
     };
+
+    #[test]
+    fn xiaohongshu_format_args_use_short_edge_and_keep_explicit_formats() {
+        let note = "https://www.xiaohongshu.com/explore/0123456789abcdef01234567";
+        assert_eq!(
+            build_download_format_args(note, None, Some(2160), "auto", true),
+            ["-f", "bv*+ba[ext=m4a]/bv*+ba/b", "-S", "res:2160"]
+        );
+        assert_eq!(
+            build_download_format_args(note, Some("native-4k"), Some(2160), "auto", false),
+            ["-f", "native-4k/b[height<=2160]/b"]
+        );
+        assert_eq!(
+            build_download_format_args(note, None, Some(2160), "audio", true),
+            ["-f", "ba/b"]
+        );
+        assert_eq!(
+            build_download_format_args(
+                "https://example.org/watch",
+                None,
+                Some(2160),
+                "auto",
+                false
+            ),
+            ["-f", "b[height<=2160]/b"]
+        );
+    }
+
+    #[test]
+    fn format_selector_pairs_video_stream_with_audio_when_ffmpeg_available() {
+        let sel = build_format_selector(Some("270"), Some(1080), "auto", true);
+        assert_eq!(
+            sel,
+            "270+ba[ext=m4a]/270+ba/270/bv*[height<=1080]+ba[ext=m4a]/bv*[height<=1080]+ba/b[height<=1080]/b"
+        );
+
+        let sel_noh = build_format_selector(Some("270"), None, "auto", true);
+        assert_eq!(sel_noh, "270+ba[ext=m4a]/270+ba/270");
+    }
+
+    #[test]
+    fn format_selector_respects_mute_and_audio_modes() {
+        let sel_mute = build_format_selector(Some("270"), Some(1080), "mute", true);
+        assert_eq!(sel_mute, "270/bv*[height<=1080]/bv*/b");
+
+        let sel_audio = build_format_selector(Some("140"), None, "audio", true);
+        assert_eq!(sel_audio, "140/ba/b");
+    }
+
+    #[test]
+    fn format_selector_without_ffmpeg_uses_combined_streams() {
+        let sel = build_format_selector(None, Some(1080), "auto", false);
+        assert_eq!(sel, "b[height<=1080]/b");
+
+        let sel_fid = build_format_selector(Some("270"), Some(1080), "auto", false);
+        assert_eq!(sel_fid, "270/b[height<=1080]/b");
+    }
 
     #[test]
     fn youtube_args_saem_numa_flag_so() {
