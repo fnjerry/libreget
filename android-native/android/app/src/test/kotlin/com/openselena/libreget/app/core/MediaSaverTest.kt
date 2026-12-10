@@ -105,7 +105,7 @@ class MediaSaverTest {
       ),
     )
     assertEquals(
-      MediaSaver.VerifyOutcome.Missing,
+      MediaSaver.VerifyOutcome.Unreadable,
       MediaSaver.classifyAssetVerification(
         hasUri = false,
         uriCheck = null,
@@ -116,5 +116,38 @@ class MediaSaverTest {
         ageMs = 20_000L,
       ),
     )
+    assertEquals(
+      MediaSaver.VerifyOutcome.Missing,
+      MediaSaver.classifyAssetVerification(
+        hasUri = false,
+        uriCheck = null,
+        hasFile = false,
+        fileExists = false,
+        fileStorageMounted = true,
+        legacyPathExists = false,
+        ageMs = 130_000L,
+      ),
+    )
+  }
+
+  @Test
+  fun mediaStoreMimeOf_avoidsWildcardsAndResolvesVideoAudioContainers() {
+    assertEquals("video/x-matroska", MediaSaver.mediaStoreMimeOf("clip.mkv", "video"))
+    assertEquals("video/webm", MediaSaver.mediaStoreMimeOf("clip.webm", "video"))
+    assertEquals("audio/ogg", MediaSaver.mediaStoreMimeOf("track.opus", "audio"))
+    assertEquals("audio/flac", MediaSaver.mediaStoreMimeOf("track.flac", "audio"))
+    assertEquals("video/mp4", MediaSaver.mediaStoreMimeOf("noext", "video"))
+    assertEquals("audio/mpeg", MediaSaver.mediaStoreMimeOf("noext", "audio"))
+    assertEquals("image/jpeg", MediaSaver.mediaStoreMimeOf("noext", "image"))
+    assertEquals("video/mp4", MediaSaver.mediaStoreMimeOf("clip.unknownext", "video"))
+  }
+
+  @Test
+  fun safeMediaDisplayName_stripsIllegalCharsPreservingUnicode() {
+    assertEquals(
+      "KATSEYE (캣츠아이) _Animal_ Official MV.mp4",
+      MediaSaver.safeMediaDisplayName("KATSEYE (캣츠아이) \"Animal\" Official MV.mp4"),
+    )
+    assertEquals("download", MediaSaver.safeMediaDisplayName("...   .  "))
   }
 }
